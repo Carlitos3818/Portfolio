@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio | Estudiante SMR</title>
+    <style>
+        /* Variables de color para mantener un diseño coherente */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --primary-color: #0056b3;
+            --secondary-color: #00a8ff;
+            --white: #ffffff;
+            --gray: #888;
+        }
+
+        /* Reseteo básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- TRUCO CSS PARA NAVEGACIÓN SIN JS --- */
+        /* Ocultamos los input radio */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* --- CABECERA Y NAVEGACIÓN --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Los enlaces del menú son labels conectados a los inputs ocultos */
+        nav label {
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav label:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- ESTILOS DE PÁGINAS --- */
+        main {
+            flex-grow: 1;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+            background-color: var(--white);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Lógica para mostrar la página correcta según el radio seleccionado */
+        #nav-inicio:checked ~ main #page-inicio,
+        #nav-sobre-mi:checked ~ main #page-sobre-mi,
+        #nav-contacto:checked ~ main #page-contacto {
+            display: block;
+        }
+
+        /* Lógica para resaltar el menú activo */
+        #nav-inicio:checked ~ header label[for="nav-inicio"],
+        #nav-sobre-mi:checked ~ header label[for="nav-sobre-mi"],
+        #nav-contacto:checked ~ header label[for="nav-contacto"] {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* --- CONTENIDO DE LAS PÁGINAS --- */
+        h1, h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Inicio */
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Sobre Mí */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background-color: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Contacto */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        button[type="submit"] {
+            border: none;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--white);
+            color: var(--gray);
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .page {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Radios ocultos para el control de la navegación -->
+    <input type="radio" id="nav-inicio" name="navegacion" checked>
+    <input type="radio" id="nav-sobre-mi" name="navegacion">
+    <input type="radio" id="nav-contacto" name="navegacion">
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Carlos<span>Paredes López</span></div>
+            <nav>
+                <label for="nav-inicio">Inicio</label>
+                <label for="nav-sobre-mi">Sobre Mí</label>
+                <label for="nav-contacto">Contacto</label>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- PÁGINA: INICIO -->
+        <section id="page-inicio" class="page">
+            <div class="hero">
+                <h1>¡Hola! Soy Carlos Paredes López</h1>
+                <p>Estudiante de Sistemas Microinformáticos y Redes (SMR)</p>
+                <label for="nav-sobre-mi" class="btn">Conoce mis habilidades</label>
+            </div>
+        </section>
+
+        <!-- PÁGINA: SOBRE MÍ -->
+        <section id="page-sobre-mi" class="page">
+            <h2>Sobre mí y mis estudios</h2>
+            <p>Actualmente estoy cursando mi <strong>segundo año del Grado Medio de SMR</strong>. Soy una persona apasionada por la tecnología, el hardware y la administración de sistemas. Durante estos dos años he adquirido conocimientos prácticos para resolver problemas informáticos y montar infraestructuras de red.</p>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🖥️ Hardware y Montaje</h3>
+                    <p>Mantenimiento preventivo, diagnóstico de averías y ensamblaje de equipos informáticos a medida.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🌐 Redes Locales</h3>
+                    <p>Diseño, configuración y mantenimiento de redes LAN. Creación de cables, configuración de routers y switches.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>⚙️ Sistemas Operativos</h3>
+                    <p>Administración de sistemas Windows y Linux, gestión de usuarios, permisos y servicios en red.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🔒 Seguridad y Servicios</h3>
+                    <p>Implementación de copias de seguridad, cortafuegos y despliegue de servicios básicos (DNS, DHCP, Web).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA: CONTACTO -->
+        <section id="page-contacto" class="page">
+            <h2>Contacta conmigo</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #888;">¿Tienes alguna propuesta o quieres saber más sobre mi perfil? ¡Escríbeme!</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('En un entorno real, esto enviaría el mensaje. ¡Formulario HTML válido!');">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: María López" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto" placeholder="Motivo de contacto" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Carlos Paredes López.</p>
+    </footer>
+
+</body>
+</html>
